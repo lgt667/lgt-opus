@@ -1,4 +1,4 @@
-<h1 align="center">卢冠彤 · 云计算与网络运维作品集</h1>
+<h1 align="center">云计算与网络运维作品集</h1>
 
 <p align="center"><strong>系统要稳，问题要清。</strong></p>
 
