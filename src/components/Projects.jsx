@@ -17,7 +17,7 @@ export default function Projects({ onOpen }) {
               把系统跑稳。
             </>
           }
-          aside="分别回答高可用、交付效率与可观测性。每个项目都能从架构讲到一次具体故障，而不只是几张截图。"
+          aside="分别回答高可用、容器编排与日志可观测性。每个项目都能从架构讲到一次具体故障，而不只是几张截图。"
           titleId="projects-title"
         />
 

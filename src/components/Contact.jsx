@@ -62,7 +62,7 @@ export default function Contact() {
 
       <div className="contact__main container">
         <div className="contact__meta" data-reveal>
-          <span className="contact__number">04</span>
+          <span className="contact__number">05</span>
           <span className="eyebrow">CONTACT / 联系</span>
           <span className="contact__meta-note">LET&apos;S BUILD SOMETHING STABLE.</span>
         </div>

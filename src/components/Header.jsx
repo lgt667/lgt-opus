@@ -7,8 +7,9 @@ import './header.css'
 const NAV_ITEMS = [
   { id: 'profile', index: '01', label: '经历' },
   { id: 'projects', index: '02', label: '项目' },
-  { id: 'strengths', index: '03', label: '优势' },
-  { id: 'contact', index: '04', label: '联系' },
+  { id: 'faults', index: '03', label: '故障' },
+  { id: 'strengths', index: '04', label: '优势' },
+  { id: 'contact', index: '05', label: '联系' },
 ]
 
 const NAV_IDS = NAV_ITEMS.map((item) => item.id)

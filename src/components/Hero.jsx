@@ -55,13 +55,13 @@ export default function Hero() {
         <div className="hero__lower">
           <div className="hero__intro" data-reveal style={{ '--reveal-delay': '160ms' }}>
             <p className="hero__intro-main">
-              用 Linux、容器与监控把服务从「能跑」做到「可控」，也用 Git 让每次改动可追溯。
-              我喜欢沿着请求链路拆解问题，并把排障过程写成复盘。
+              用 Linux、Kubernetes 与 ELK 把服务从「能跑」做到「可控、可查、可恢复」。
+              我喜欢沿着请求链路与日志链路拆解问题，并把排障过程写成复盘。
             </p>
             <div className="hero__intro-sub">
               <span>3 个完整实战项目</span>
-              <span>网络工程师（软考中级备考中）</span>
-              <span>ACA 阿里云初级认证</span>
+              <span>5 个真实故障复盘</span>
+              <span>64 张过程截图</span>
             </div>
           </div>
           <div className="hero__actions" data-reveal style={{ '--reveal-delay': '220ms' }}>

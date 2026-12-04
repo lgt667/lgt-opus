@@ -7,7 +7,7 @@ export default function Strengths() {
     <section className="section section--soft strengths" id="strengths" aria-labelledby="strengths-title">
       <div className="container">
         <SectionHead
-          index="03"
+          index="04"
           label="CAPABILITIES / 个人优势"
           title="工具会过时，排障方法不会。"
           aside="我更愿意展示「能做什么、怎么验证」，而不是罗列一串熟悉的软件名。每一项能力背后，都有一个做过、坏过、修好的项目。"

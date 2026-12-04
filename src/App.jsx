@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react'
 import Contact from './components/Contact'
+import Faults from './components/Faults'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import Profile from './components/Profile'
@@ -27,6 +28,7 @@ export default function App() {
         <Hero />
         <Profile />
         <Projects onOpen={openProject} />
+        <Faults />
         <Strengths />
         <Contact />
       </main>

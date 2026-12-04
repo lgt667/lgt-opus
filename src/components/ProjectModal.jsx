@@ -58,12 +58,40 @@ export default function ProjectModal({ project, onClose }) {
 
   const evidenceMeta = {
     verify: {
-      title: '验证与运行证据',
-      note: '从终端、浏览器与 HAProxy 后台确认结果真实发生。',
+      title: '运行与故障验证',
+      note: '从浏览器、终端与监控后台确认链路真的跑通。',
     },
-    incident: {
-      title: '故障与高可用证据',
-      note: '从故障现场和健康检查结果，反推排查路径。',
+    ha: {
+      title: '高可用与链路',
+      note: '拓扑、HTTPS 五步链路、MySQL 主从与云上迁移。',
+    },
+    docker: {
+      title: 'Docker Compose 部署',
+      note: '把运维技术交流平台编排为 5 个业务容器。',
+    },
+    cluster: {
+      title: '集群与部署',
+      note: '从 Ansible 前置检查到 k3s 三节点 Ready、WordPress 迁移。',
+    },
+    ops: {
+      title: '自愈、更新与弹性',
+      note: 'Pod 自愈、滚动更新、版本回滚与 HPA 扩缩容。',
+    },
+    cicd: {
+      title: 'CI/CD 与调度故障',
+      note: 'Git push 自动部署，以及 Pod Pending 的调度事件。',
+    },
+    elk: {
+      title: '平台与日志采集',
+      note: 'ES / Logstash / Kibana 部署，Filebeat 批量安装与索引入库。',
+    },
+    kibana: {
+      title: '检索与可视化',
+      note: 'Kibana Discover、字段过滤与日志视图。',
+    },
+    'elk-fault': {
+      title: '资源故障与恢复',
+      note: '从 RED、磁盘满到扩盘、内存耗尽与恢复。',
     },
     git: {
       title: 'Git 版本化证据',
@@ -77,9 +105,9 @@ export default function ProjectModal({ project, onClose }) {
       title: '监控与告警',
       note: '主机与容器指标进入 Prometheus，再由 Grafana 展示。',
     },
-    docker: {
-      title: '部署与运行',
-      note: 'Nginx + WordPress + MySQL 的 7 个容器。',
+    incident: {
+      title: '故障与高可用证据',
+      note: '从故障现场和健康检查结果，反推排查路径。',
     },
     evidence: {
       title: '过程证据',

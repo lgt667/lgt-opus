@@ -3,7 +3,7 @@
 <p align="center"><strong>系统要稳，问题要清。</strong></p>
 
 <p align="center">
-  React 19 · Vite 7 · 瑞士网格 · 3 个实战项目 · 36 张项目证据图
+  React 19 · Vite 7 · 瑞士网格 · 3 个实战项目 · 5 个故障复盘 · 64 张项目截图
 </p>
 
 ![首页预览](docs/preview-home.png)
@@ -12,35 +12,38 @@
 
 这是一个以真实实训项目为内容的个人作品集网站。它不追求堆叠技术名词，而是把每个项目从**背景、动作、结果到故障复盘**讲清楚。
 
-网站使用 React + Vite 构建，包含全屏视频 Hero、个人经历、三个可展开的项目案例、个人能力卡片和整屏联系页。所有项目配图来自实训文档，已转为 WebP 并按项目分组，点击可查看原图。
+网站使用 React + Vite 构建，包含全屏视频 Hero、个人经历、三个可展开的项目案例、独立的故障排查模块、个人能力卡片和整屏联系页。项目配图来自操作书与故障集，已转为 WebP 并按项目分组，点击可查看原图。
 
 **当前定位：** 2027 届，寻找云计算 / 网络运维 / SRE 实习。
 
 ## 核心亮点
 
-- **3 个完整项目**：从高可用 LNMP、Git 版本化平台部署，到 Docker Compose 博客监控，覆盖 Linux、网络、容器、CI/CD 与可观测性。
-- **Git 工程化**：项目二单独整理 SSH 密钥、`.gitignore`、首次提交、远程仓库、部署公钥与 `v1.0.0` 标签。
-- **36 张原始证据图**：终端、浏览器、HAProxy、MySQL、Prometheus、Grafana 截图全部按项目分组，点击可查看原图。
+- **3 个完整项目**：高可用 LNMP + 监控 + Docker Compose 三合一、3 节点 k3s、ELK 日志平台，覆盖 Linux、网络、容器编排、日志与可观测性。
+- **5 个真实故障**：从 Ansible SSH、k3s 下载、DNS 解析，到容器数据库初始化与 ELK 磁盘 / 内存故障，全部按「现象 → 排查 → 根因 → 修复 → 复盘」整理。
+- **64 张项目截图 + 8 张故障现场截图**：终端、浏览器、HAProxy、Prometheus、Kibana 等证据按项目分组，点击可查看原图。
 - **非模板化视觉**：1700px 瑞士网格、白底黑字信号红、零圆角、细网格，配套本地视频背景与响应式排版。
 
 ## 三个项目
 
 | 项目 | 技术关键词 | 可验证数据 | 证据图 |
 | --- | --- | --- | --- |
-| 01 · 高可用 LNMP 与云迁移 | HAProxy、Keepalived、Nginx、MySQL 主从、腾讯云 ECS | 6 台节点、5 类故障演练、VIP 漂移 | 8 张 |
-| 02 · 运维技术交流平台 | Git、GitHub / Gitee、DeepSeek、Docker Compose、Prometheus、Grafana | 9 个容器（5 业务 + 4 监控）、1 个 Git 仓库、3 个运维脚本 | 19 张 |
-| 03 · Docker Compose 博客与监控 | 阿里云 ECS、WordPress、Certbot、Prometheus、Node Exporter、cAdvisor | 7 个容器、6 块 Grafana 面板、2 条告警规则 | 9 张 |
+| 01 · 高可用 LNMP 与云迁移 | HAProxy、Keepalived、Nginx、MySQL 主从、Prometheus、Docker Compose、阿里云 ECS | 6 台节点、5 类故障演练、5 个业务容器、6 个监控目标 | 20 张 |
+| 02 · Kubernetes 集群与容器化运维 | k3s、Deployment、Service、HPA、NodePort、MariaDB、Git hook | 3 个节点、2–5 个副本、4 项云原生能力 | 28 张 |
+| 03 · ELK 日志集中分析平台 | Elasticsearch 8.12、Logstash、Kibana、Filebeat、Ansible | 3 个 ELK 容器、3 台 Filebeat 节点、252 条日志 | 16 张 |
 
-项目二在案例详情中单独拆出 **「Git 版本化 / 项目上 Git」** 区块，覆盖 SSH 密钥、`.gitignore`、首次提交、远程仓库、部署公钥与 `v1.0.0` 标签。
+## 故障排查模块
 
-## 项目预览
+![故障排查模块](docs/preview-faults.png)
 
-![项目二案例详情](docs/preview-platform.png)
+5 个真实故障：
 
-- 首页：全屏视频背景、1700px 版心、瑞士网格排版。
-- 项目卡片：大图架构证据、项目指标、案例入口。
-- 案例弹窗：项目背景、个人动作、结果验证、故障复盘、Git 专项、过程证据。
-- 联系页：邮箱复制、电话、本地时间、回到顶部。
+1. Ansible 首次 ping：Host key 校验失败 + node6 不可达
+2. k3s 安装脚本卡死：GitHub 下载超时
+3. k3s 拉镜像失败：systemd-resolved 的 DNS 间歇失败
+4. 容器内 MySQL 初始化卡死，改用宿主机 MariaDB
+5. ELK 磁盘满 + 内存耗尽，ES 集群 RED
+
+每个故障都保留可复用的排查顺序和复盘结论；第 4、5 个故障附现场截图。
 
 ## 技术栈
 
@@ -131,13 +134,15 @@ public/
 │       ├── hero.mp4            # 本地视频背景
 │       ├── hero-poster.webp
 │       ├── portrait.svg        # 几何人物肖像占位
-│       ├── project1/           # 项目一证据图 8 张
-│       ├── git/                # Git 证据图 5 张
-│       ├── platform/           # 平台与监控证据图 13 张
-│       └── docker/             # Docker 证据图 9 张
+│       └── v2/
+│           ├── lnmp/           # 项目一证据图 20 张
+│           ├── k8s/            # 项目二证据图 28 张
+│           └── elk/            # 项目三证据图 16 张
 ├── src/
-│   ├── components/             # Hero / Profile / Projects / Modal / Contact
-│   ├── data/content.js         # 全站文案、项目数据、图片映射
+│   ├── components/             # Hero / Profile / Projects / Faults / Modal / Contact
+│   ├── data/
+│   │   ├── content.js          # 文案、项目数据、故障数据
+│   │   └── evidence.js         # 64 张截图映射
 │   ├── hooks/                  # 滚动揭示、滚动监听、滚动锁
 │   ├── styles/                 # tokens.css / base.css
 │   ├── App.jsx
@@ -158,11 +163,12 @@ public/
 
 ## 素材与内容说明
 
-- 项目一详情页包含 8 张原始证据图，分为「验证与运行证据」和「故障与高可用证据」两组。
-- 项目二详情页包含 19 张证据图：Git 5 张、平台部署与运行 11 张、监控与告警 3 张。
-- 项目三详情页包含 9 张证据图：部署与运行 3 张、监控与告警 6 张。
+- 项目一详情页包含 20 张证据图：高可用与链路 4 张、运行与故障验证 8 张、Docker Compose 部署 8 张。
+- 项目二详情页包含 28 张证据图：集群与部署 12 张、自愈 / 更新 / 弹性 12 张、CI/CD 与调度 4 张。
+- 项目三详情页包含 16 张证据图：平台与采集 7 张、检索与可视化 3 张、资源故障与恢复 6 张。
+- 故障排查模块包含 8 张现场截图，部分与项目二 / 项目三共用原图。
 - `public/media/portrait.svg` 是按瑞士网格风格绘制的几何人物肖像占位，不是真人照片；上线前可替换为本人 4:5 照片。
-- 项目事实以实训文档为准；技能描述按简历口径整理，软考中级写作“备考中”，不把计划写成已获得的证书。
+- 项目事实以操作书与故障集为准；技能描述按简历口径整理，软考中级写作“备考中”，不把计划写成已获得的证书。
 
 ## 联系方式
 
