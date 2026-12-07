@@ -91,7 +91,7 @@ export const projects = [
       background:
         '单节点 Web 服务一旦故障，业务入口与数据链路会同时中断。这个项目用 6 台 VMware 虚拟机模拟企业 Web 架构，从请求入口一路搭到数据库；后又补上监控告警与 Docker Compose 容器化部署，最后把架构简化迁移到阿里云 ECS。',
       actions: [
-        '规划 192.168.100.0/24 网段、6 台虚拟机、hosts 与静态 IP，完成 Ubuntu 26.04 系统初始化和 SSH 配置。',
+        '规划 192.168.74.0/24 网段、6 台虚拟机、hosts 与静态 IP，完成 Ubuntu 26.04 系统初始化和 SSH 配置。',
         '配置 HAProxy 3.2 反向代理与健康检查，Keepalived 2.3 VRRP；主节点故障后 VIP 在数秒内漂移到备节点。',
         '部署 Nginx 1.28 + PHP 8.5，完成静态页、动态页和 HTTPS 自签证书，配置 HTTP 强制跳转。',
         '配置 MySQL 8.4 主从复制，验证 IO / SQL 线程为 Yes、延迟 0；编写巡检、备份、日志清理脚本。',
@@ -111,7 +111,7 @@ export const projects = [
         text: 'Nginx 还活着，但 PHP-FPM 不可用，健康检查访问静态页仍然成功，用户访问 .php 时却看到 502。排查时先看 Nginx error log 的 upstream，再检查 php8.5-fpm 服务、socket 文件和权限；恢复后把健康检查地址调整到覆盖 PHP 的动态页。',
       },
       reflection:
-        'Keepalived + VIP 是二层方案，公有云不能直接漂移；生产环境的高可用要交给 CLB / 多可用区。监控和容器化让环境更可观测，但也增加了资源与配置复杂度。下一步补 MySQL 备份恢复演练、告警通知和云上可重复部署脚本。',
+        'Keepalived + VIP 是二层方案，公有云不能直接漂移；生产环境的高可用要交给 SLB / 多可用区。监控和容器化让环境更可观测，但也增加了资源与配置复杂度。下一步补 MySQL 备份恢复演练、告警通知和云上可重复部署脚本。',
       evidence: lnmpEvidence,
     },
   },
@@ -138,8 +138,8 @@ export const projects = [
       actions: [
         '初始化 3 台 Ubuntu 虚拟机，配置主机名、hosts、SSH 免密、时间同步，关闭 swap 与实验防火墙。',
         '安装 k3s 控制面并加入 node2 / node3，确认 3 个节点 Ready、CoreDNS / Traefik / metrics-server 等系统组件运行。',
-        '编写 Deployment + Service，部署 nginx 示例应用，通过 NodePort 31056 从 Windows 浏览器访问。',
-        '迁移 WordPress：PVC 保存站点数据，Deployment 维持 2 个副本，Service 暴露 31056，数据库使用宿主机 MariaDB。',
+        '编写 Deployment + Service，部署 nginx 示例应用，通过 NodePort 30596 从 Windows 浏览器访问。',
+        '迁移 WordPress：PVC 保存站点数据，Deployment 维持 2 个副本，Service 暴露 31567，数据库使用宿主机 MariaDB。',
         '验证 Pod 自愈：删除 Pod 后 Deployment 重建；验证滚动更新、零停机、rollout undo 回滚。',
         '配置 HPA（CPU 30%，2–5 副本），用 stress-ng 压测，观察扩容到 5、再缩回 2。',
         '用 git init --bare + post-receive 钩子实现 git push 后自动 kubectl apply，完成一次最小 CI/CD 闭环。',
@@ -337,9 +337,9 @@ export const strengths = [
     title: 'Linux 与网络底座',
     lede: '遇到问题先分层，不先重启。',
     body:
-      '熟悉 CentOS / Ubuntu / Rocky 的系统管理、用户权限、磁盘与服务配置；能用 Ping / Traceroute / Wireshark 逐段定位 DNS、路由、端口与 TLS 问题。',
+      '熟悉 CentOS / Ubuntu / Rocky 的系统管理、用户权限、磁盘与服务配置（本项目 6 台统一为 Ubuntu 26.04）；能用 Ping / Traceroute / Wireshark 逐段定位 DNS、路由、端口与 TLS 问题。',
     tags: ['CentOS', 'Ubuntu', 'Rocky', 'TCP/IP', 'Wireshark', 'TLS'],
-    proof: '6 台节点 / 3 套系统',
+    proof: '6 台节点 · Ubuntu 26.04',
   },
   {
     num: '02',
