@@ -1,4 +1,4 @@
-export const lnmpEvidence = [
+﻿export const lnmpEvidence = [
   {
     src: '/media/v2/lnmp/topology.webp',
     alt: '高可用 LNMP 实验拓扑图，展示客户端、VIP、HAProxy、Web 集群和 MySQL 主从',
@@ -33,9 +33,9 @@ export const lnmpEvidence = [
   },
   {
     src: '/media/v2/lnmp/mysql-replica.webp',
-    alt: 'MySQL SHOW REPLICA STATUS 截图，两个复制线程均为 Yes，延迟为 0',
+    alt: 'MySQL SHOW REPLICA STATUS 截图，IO 与 SQL 两个复制线程均为 Yes，Last_Errno 为 0',
     label: '主从状态',
-    caption: 'SHOW REPLICA STATUS：IO / SQL 线程均为 Yes，Seconds_Behind_Source = 0。',
+    caption: 'SHOW REPLICA STATUS：Replica_IO_Running 与 Replica_SQL_Running 都是 Yes，Last_Errno = 0，复制通道在跑且没有报错。',
     group: 'verify',
     wide: true,
   },
