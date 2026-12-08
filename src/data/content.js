@@ -33,7 +33,7 @@ export const profile = {
 export const experience = [
   {
     period: '2025.11 — 2026.06',
-    org: '通信与信息工程学院 ICT 实验室',
+    org: '桂林理工计算机应用学院 思科网络实验室',
     role: '运维学员',
     points: [
       '协助维护实验室 Linux 服务器环境，完成系统安装、网络配置、用户权限管理与常用服务部署。',
